@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #060913;
+  --fg: #e7ecff;
+}
+
+.dark {
+  --bg: #060913;
+  --fg: #e7ecff;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11";
+}
+
+.glass {
+  @apply border border-white/10 bg-slate-900/50 shadow-glass backdrop-blur-xl;
+}
+
+.bg-grid {
+  background-image:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 34%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.18), transparent 38%),
+    radial-gradient(circle at 1px 1px, rgba(133, 147, 184, 0.16) 1px, transparent 0);
+  background-size:
+    100% 100%,
+    100% 100%,
+    26px 26px;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-cyan-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent;
+}
+
+.surface-card {
+  @apply glass rounded-2xl p-5 transition duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-slate-900/70;
+}
+
+.input-modern {
+  @apply w-full rounded-xl border border-white/15 bg-slate-950/70 p-3 text-slate-100 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30;
+}
+
+.btn-modern {
+  @apply rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 py-2.5 font-semibold text-white transition hover:brightness-110;
+}
+
+.btn-ghost {
+  @apply rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 font-semibold text-slate-100 transition hover:bg-white/10;
+}
